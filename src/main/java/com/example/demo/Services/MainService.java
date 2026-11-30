@@ -9,6 +9,7 @@ import com.example.demo.dto.ResultadoInvestimento;
 import java.util.List;
 import java.util.Map;
 
+// Classe que calcula a regra do negócio (compounding)
 @Service
 public class MainService {
 
@@ -59,6 +60,8 @@ public class MainService {
 
         // Verificação para o período escolhido pelo user
         int periodoEscolhido = switch (tempoEscala) {
+            case "1" -> 12;
+            case "2" -> 24;
             case "3" -> 36;
             case "5" -> 60;
             case "7" -> 84;

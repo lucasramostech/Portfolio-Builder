@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+// Classe que salva no banco de dados as novas cotações
 
 @Service
 public class SalvarDados {

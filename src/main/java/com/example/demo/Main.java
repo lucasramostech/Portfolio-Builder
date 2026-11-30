@@ -12,7 +12,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 public class Main {
     public static void main(String[] args) { 
         
-        // COnfig do env
+        // Config do env
         Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
         dotenv.entries().forEach(entry -> 
             System.setProperty(entry.getKey(), entry.getValue())

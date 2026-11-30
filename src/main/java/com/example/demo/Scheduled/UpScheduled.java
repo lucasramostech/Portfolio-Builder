@@ -12,7 +12,7 @@ import com.example.demo.Clients.ApiRequest;
 import java.util.Map;
 import java.util.List;
 
-
+// Scheduled que atualiza o DB durante o dia
 
 @Component
 public class UpScheduled {
