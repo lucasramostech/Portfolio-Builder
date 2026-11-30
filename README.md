@@ -1,5 +1,12 @@
 # Portfolio Builder
 
+[![Live Demo](https://img.shields.io/badge/demo-online-brightgreen)](https://portfolio-builder-yva7.onrender.com/)
+[![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-336791?logo=postgresql&logoColor=white)](https://neon.tech/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Acesse a aplicação: https://portfolio-builder-yva7.onrender.com/
 
 Este projeto foi criado para solucionar uma dor real de investidores: entender como
