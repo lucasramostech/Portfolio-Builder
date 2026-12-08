@@ -3,7 +3,6 @@ package com.example.demo.Services;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.Databases.Ativo;
-import com.example.demo.Databases.AtivoRepository;
 import com.example.demo.dto.ResultadoInvestimento;
 
 import java.util.List;
@@ -13,12 +12,11 @@ import java.util.Map;
 @Service
 public class MainService {
 
+    private final AtivoService ativoService;
 
-    private final AtivoRepository ativoRepository;
 
-
-    public MainService(AtivoRepository ativoRepository) {
-        this.ativoRepository = ativoRepository;
+    public MainService(AtivoService ativoService) {
+        this.ativoService = ativoService;
     }
 
     // Método principal do software
@@ -27,24 +25,8 @@ public class MainService {
         // Listas e variaveis 
         List<Double> feedbackList = new java.util.ArrayList<>();
         double capitalInicial = capitalTotal;
-        List<Ativo> ativosBanco = ativoRepository.findAll();
-        List<Ativo> ativosCalculados = new java.util.ArrayList<>();
-
-        for (Map<String, Object> ativoRequest : ativos) {
-            String ticker = String.valueOf(ativoRequest.get("ticker"));
-
-            if ("Fixed-Rate".equalsIgnoreCase(ticker)) {
-                continue;
-            }
-            
-            Ativo ativo = ativosBanco.stream()
-                .filter(ativoBanco -> ticker.equals(ativoBanco.getTicker()))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(
-                    "Ativo não encontrado: " + ticker));
-
-            ativosCalculados.add(ativo);
-        }
+        List<Ativo> ativosCalculados =
+            ativoService.buscarAtivos(ativos);
     
 
         // O historico disponivel e o periodo escolhido definem o tamanho da simulacao.
