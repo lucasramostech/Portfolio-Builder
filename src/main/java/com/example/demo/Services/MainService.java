@@ -14,11 +14,17 @@ public class MainService {
 
     private final AtivoService ativoService;
     private final PeriodoService periodoService;
+    private final VariacaoService variacaoService;
 
 
-    public MainService(AtivoService ativoService, PeriodoService periodoService) {
+    public MainService(
+        AtivoService ativoService,
+        PeriodoService periodoService,
+        VariacaoService variacaoService
+    ) {
         this.ativoService = ativoService;
         this.periodoService = periodoService;
+        this.variacaoService = variacaoService;
     }
 
     // Método principal do software
@@ -33,30 +39,11 @@ public class MainService {
         int menorPeriodo =
             periodoService.determinarPeriodo(tempoEscala, ativosCalculados);
 
-        List<List<Double>> variacoesRecentes = new java.util.ArrayList<>();
-
-        // Laço padrão percorrendo os ativos escolhidos
-        for (Map<String, Object> ativoRequest : ativos) {
-            String ticker = String.valueOf(ativoRequest.get("ticker"));
-            List<Double> ultimasVariacoes;
-
-            // Renda fixa caso tenha
-            if ("Fixed-Rate".equalsIgnoreCase(ticker)) {
-                double taxaAnual = Double.parseDouble(
-                    String.valueOf(ativoRequest.get("taxaAnual")));
-                double taxaMensal = Math.pow(1 + taxaAnual / 100.0, 1.0 / 12.0) - 1.0;
-                ultimasVariacoes = java.util.Collections.nCopies(
-                    menorPeriodo, taxaMensal * 100.0);
-            } else {
-                Ativo ativo = ativosCalculados.remove(0);
-                List<Double> variacoes = ativo.getVariacoes();
-                int inicio = variacoes.size() - menorPeriodo;
-                ultimasVariacoes = new java.util.ArrayList<>(
-                    variacoes.subList(inicio, variacoes.size()));
-            }
-
-            variacoesRecentes.add(ultimasVariacoes);
-        }
+        List<List<Double>> variacoesRecentes =
+            variacaoService.prepararVariacoes(
+                ativos,
+                ativosCalculados,
+                menorPeriodo);
 
 
         double[] saldoAtivos = new double[ativos.size()];
