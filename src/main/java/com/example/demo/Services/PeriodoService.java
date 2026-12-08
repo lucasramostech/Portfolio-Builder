@@ -5,11 +5,12 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-// Service para determinar a duração da simulação
+// Determina a duração da simulação em meses.
 @Service
 public class PeriodoService {
 
     public int determinarPeriodo(String tempoEscala, List<Ativo> ativosCalculados) {
+        // Usa o histórico mais curto entre os ativos comuns.
         int menorPeriodo = Integer.MAX_VALUE;
 
         for (Ativo ativo : ativosCalculados) {
@@ -20,7 +21,7 @@ public class PeriodoService {
             }
         }
 
-        // Períodos escolhidos (modificados recentemente btw)
+        // Converte o período escolhido pelo usuário em meses.
         int periodoEscolhido = switch (tempoEscala) {
             case "1" -> 12;
             case "2" -> 24;
@@ -35,6 +36,7 @@ public class PeriodoService {
             return periodoEscolhido == Integer.MAX_VALUE ? 120 : periodoEscolhido;
         }
 
+        // Não permite simular por mais meses do que o histórico disponível.
         return Math.min(menorPeriodo, periodoEscolhido);
     }
 }

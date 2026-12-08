@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-// Service para verificar a existencia do ativo
+// Busca no banco os ativos comuns selecionados pelo usuário.
 @Service
 public class AtivoService {
 
@@ -19,7 +19,7 @@ public class AtivoService {
     }
 
 
-    // Função para buscar ativos
+    // Ignora renda fixa e devolve os ativos encontrados no banco.
     public List<Ativo> buscarAtivos(List<Map<String, Object>> ativosSolicitados) {
         List<Ativo> ativosBanco = ativoRepository.findAll();
         List<Ativo> ativosCalculados = new ArrayList<>();

@@ -8,8 +8,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-// Service para preparar as variações mensais da carteira
-
+// Prepara as variações mensais de todos os ativos da carteira.
 @Service
 public class VariacaoService {
 
@@ -21,12 +20,13 @@ public class VariacaoService {
         List<List<Double>> variacoesRecentes = new ArrayList<>();
         int indiceAtivo = 0;
 
-        // Laço dos ativos para calcular variation
+        // Mantém uma variação na mesma posição de cada ativo solicitado.
         for (Map<String, Object> ativoRequest : ativos) {
             String ticker = String.valueOf(ativoRequest.get("ticker"));
             List<Double> ultimasVariacoes;
 
             if ("Fixed-Rate".equalsIgnoreCase(ticker)) {
+                // Converte a taxa anual da renda fixa em taxa mensal composta.
                 double taxaAnual = Double.parseDouble(
                     String.valueOf(ativoRequest.get("taxaAnual")));
                 double taxaMensal =
@@ -36,6 +36,7 @@ public class VariacaoService {
                     menorPeriodo,
                     taxaMensal * 100.0);
             } else {
+                // Usa o histórico mais recente do ativo no banco.
                 Ativo ativo = ativosCalculados.get(indiceAtivo);
                 indiceAtivo++;
 
