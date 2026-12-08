@@ -13,10 +13,12 @@ import java.util.Map;
 public class MainService {
 
     private final AtivoService ativoService;
+    private final PeriodoService periodoService;
 
 
-    public MainService(AtivoService ativoService) {
+    public MainService(AtivoService ativoService, PeriodoService periodoService) {
         this.ativoService = ativoService;
+        this.periodoService = periodoService;
     }
 
     // Método principal do software
@@ -27,35 +29,9 @@ public class MainService {
         double capitalInicial = capitalTotal;
         List<Ativo> ativosCalculados =
             ativoService.buscarAtivos(ativos);
-    
 
-        // O historico disponivel e o periodo escolhido definem o tamanho da simulacao.
-        int menorPeriodo = Integer.MAX_VALUE;
-
-        for (int x = 0; x < ativosCalculados.size(); x++) {
-
-            List<Double> tamanhoVariacoes = ativosCalculados.get(x).getVariacoes();
-            if (tamanhoVariacoes.size() < menorPeriodo) {
-                menorPeriodo = tamanhoVariacoes.size();
-            }
-        }
-
-        // Verificação para o período escolhido pelo user
-        int periodoEscolhido = switch (tempoEscala) {
-            case "1" -> 12;
-            case "2" -> 24;
-            case "3" -> 36;
-            case "5" -> 60;
-            case "7" -> 84;
-            case "10" -> 120;
-            default -> Integer.MAX_VALUE;
-        };
-
-        if (menorPeriodo == Integer.MAX_VALUE) {
-            menorPeriodo = periodoEscolhido == Integer.MAX_VALUE ? 120 : periodoEscolhido;
-        } else {
-            menorPeriodo = Math.min(menorPeriodo, periodoEscolhido);
-        }
+        int menorPeriodo =
+            periodoService.determinarPeriodo(tempoEscala, ativosCalculados);
 
         List<List<Double>> variacoesRecentes = new java.util.ArrayList<>();
 
