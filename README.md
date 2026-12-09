@@ -29,6 +29,7 @@ Esta versão amplia a lista consultada pela Twelve Data para 89 tickers: 70 aç�
 - Seleção de ativos por ticker e definição de percentuais de alocação;
 - Catálogo com 89 tickers consultados: 70 ações e ETFs, 8 ETFs adicionais, 10 pares de criptomoedas e USD/BRL;
 - Suporte a ações americanas, pares de criptomoedas e renda fixa personalizada;
+- Seletor de benchmark no front-end: SPY (S&P 500), QQQ (Nasdaq-100), DIA (Dow Jones), IWM (Russell 2000) e VTI (mercado total dos EUA);
 - Validação da alocação total da carteira, que deve somar 100%;
 - Cálculo de juros compostos, aportes mensais e retorno ponderado;
 - Exibição de total investido, patrimônio projetado e evolução mensal;
