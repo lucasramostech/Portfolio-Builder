@@ -5,6 +5,7 @@ const resultados = document.querySelector("#sugestoes-ativos");
 
 // Todas as ações ou tickers
 const tickers = [
+    "GLD", "IAU", "SLV", "USD/BRL", "SHY", "IEF", "TLT", "BND", "VNQ",
     "BTC/USD", "ETH/USD", "BNB/USD", "XRP/USD", "SOL/USD",
     "TRX/USD", "DOGE/USD", "ADA/USD", "BCH/USD", "LINK/USD",
     "MSFT", "NVDA", "GOOGL", "META", "AAPL", "TSLA", "JPM", "AMZN",
@@ -15,7 +16,8 @@ const tickers = [
     "IBM", "GE", "CAT", "NFLX", "ADBE", "QCOM", "TXN", "AMAT",
     "HON", "LOW", "BKNG", "NKE", "SBUX", "AMGN", "PFE", "UPS",
     "MS", "GS", "BLK", "SCHW", "MDT", "DE", "LMT", "NOW",
-    "ISRG", "SCHD", "VOE", "XLK", "XLF", "XLE", "Fixed-Rate"
+    "ISRG", "SCHD", "VOE", "XLK", "XLF", "XLE",
+    "Fixed-Rate"
 ];
 
 busca.addEventListener("input", () => {
