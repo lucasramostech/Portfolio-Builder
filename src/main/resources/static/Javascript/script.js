@@ -19,6 +19,11 @@ function enviarParaBack() {
         tempoEscala: document.querySelector("#periodo").value,
         ativos: [],
     };
+    const benchmarkTicker = document.querySelector("#benchmark").value;
+
+    if (benchmarkTicker) {
+        dados.benchmarkTicker = benchmarkTicker;
+    }
 
 
     // var que armazena total das % pra validaçao

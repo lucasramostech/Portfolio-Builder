@@ -6,11 +6,42 @@ let grafico;
 // FUnção pra exibir o chart com base nos dados do back resposta
 function exibirChart(resposta) {
     const valores = Array.isArray(resposta?.evolucaoFeedBack) ? resposta.evolucaoFeedBack.map(Number): [];
+    const benchmark = resposta?.benchmark;
+    const valoresBenchmark = Array.isArray(benchmark?.evolucaoFeedBack)
+        ? benchmark.evolucaoFeedBack.map(Number)
+        : null;
     const anoAtual = new Date().getFullYear();
     const anoInicial = anoAtual - Math.ceil(valores.length / 12) + 1;
     const anos = valores.map((_, indice) =>
         anoInicial + Math.floor(indice / 12)
     );
+    const datasets = [{
+        label: "Valor da carteira",
+        data: valores,
+        borderColor: "#1da7ff",
+        backgroundColor: "rgba(29, 167, 255, 0.16)",
+        borderWidth: 2.5,
+        pointRadius: 0,
+        pointHoverRadius: 6,
+        pointHoverBackgroundColor: "#7dd3ff",
+        fill: true,
+        tension: 0.25
+    }];
+
+    if (valoresBenchmark) {
+        datasets.push({
+            label: `Benchmark ${benchmark.ticker}`,
+            data: valoresBenchmark,
+            borderColor: "#f5a623",
+            backgroundColor: "rgba(245, 166, 35, 0.08)",
+            borderWidth: 2,
+            pointRadius: 0,
+            pointHoverRadius: 6,
+            pointHoverBackgroundColor: "#ffd27a",
+            fill: false,
+            tension: 0.25
+        });
+    }
 
     if (grafico) {
         grafico.destroy();
@@ -23,18 +54,7 @@ function exibirChart(resposta) {
         type: "line",
         data: {
             labels: anos,
-            datasets: [{
-                label: "Valor da carteira",
-                data: valores,
-                borderColor: "#1da7ff",
-                backgroundColor: "rgba(29, 167, 255, 0.16)",
-                borderWidth: 2.5,
-                pointRadius: 0,
-                pointHoverRadius: 6,
-                pointHoverBackgroundColor: "#7dd3ff",
-                fill: true,
-                tension: 0.25
-            }]
+            datasets
         },
         options: {
             responsive: true,
@@ -57,7 +77,7 @@ function exibirChart(resposta) {
                     bodyColor: "#f3f7ef",
                     callbacks: {
                         title: itens => `Ano ${anos[itens[0].dataIndex]}`,
-                        label: item => `Valor: ${item.parsed.y.toLocaleString("pt-BR", {
+                        label: item => `${item.dataset.label}: ${item.parsed.y.toLocaleString("pt-BR", {
                             style: "currency",
                             currency: "BRL"
                         })}`
