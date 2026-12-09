@@ -19,15 +19,15 @@ Calculadora de investimentos desenvolvida com Spring Boot.
 A aplicação simula carteiras com capital inicial, aportes mensais, ativos americanos,
 percentuais de alocação e evolução do patrimônio ao longo do tempo.
 
-## Versão atual: 2.0
+## Versão atual: 2.1
 
-Esta versão amplia a lista consultada pela Twelve Data para 80 tickers: 70 ações e ETFs e 10 pares de criptomoedas. O histórico é solicitado com ajustes para dividendos e desdobramentos (`adjust=all`). A aplicação também oferece períodos de simulação de 1, 2, 3, 5, 7 e 10 anos, além de "Máximo disponível", e o ativo de renda fixa `Fixed-Rate`.
+Esta versão amplia a lista consultada pela Twelve Data para 89 tickers: 70 ações e ETFs, 8 ETFs adicionais, 10 pares de criptomoedas e o par cambial USD/BRL. Entre os novos ETFs estão GLD, IAU, SLV, SHY, IEF, TLT, BND e VNQ. O histórico é solicitado com ajustes para dividendos e desdobramentos (`adjust=all`). A aplicação também oferece períodos de simulação de 1, 2, 3, 5, 7 e 10 anos, além de "Máximo disponível", e o ativo de renda fixa `Fixed-Rate`.
 
 ## Funcionalidades
 
 - Simulação de carteiras com períodos de 1, 2, 3, 5, 7, 10 anos ou máximo disponível;
 - Seleção de ativos por ticker e definição de percentuais de alocação;
-- Catálogo com 80 tickers consultados: 70 ações e ETFs e 10 pares de criptomoedas;
+- Catálogo com 89 tickers consultados: 70 ações e ETFs, 8 ETFs adicionais, 10 pares de criptomoedas e USD/BRL;
 - Suporte a ações americanas, pares de criptomoedas e renda fixa personalizada;
 - Validação da alocação total da carteira, que deve somar 100%;
 - Cálculo de juros compostos, aportes mensais e retorno ponderado;
