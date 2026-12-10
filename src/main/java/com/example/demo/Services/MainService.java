@@ -3,8 +3,10 @@ package com.example.demo.Services;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.Databases.Ativo;
+import com.example.demo.dto.ResultadoBenchmark;
 import com.example.demo.dto.ResultadoInvestimento;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -35,16 +37,29 @@ public class MainService {
         double capitalTotal,
         double aporteMensal,
         String tempoEscala,
-        List<Map<String, Object>> ativos
+        List<Map<String, Object>> ativos,
+        String benchmarkTicker
     ) {
         
         // Consulta no banco os ativos comuns selecionados pelo usuário.
         List<Ativo> ativosCalculados =
             ativoService.buscarAtivos(ativos);
 
+        String tickerBenchmark = benchmarkTicker == null
+            ? ""
+            : benchmarkTicker.trim();
+        Ativo ativoBenchmark = tickerBenchmark.isEmpty()
+            ? null
+            : ativoService.buscarPorTicker(tickerBenchmark);
+
+        List<Ativo> ativosParaPeriodo = new ArrayList<>(ativosCalculados);
+        if (ativoBenchmark != null) {
+            ativosParaPeriodo.add(ativoBenchmark);
+        }
+
         // Define quantos meses serão simulados.
         int menorPeriodo =
-            periodoService.determinarPeriodo(tempoEscala, ativosCalculados);
+            periodoService.determinarPeriodo(tempoEscala, ativosParaPeriodo);
 
         // Prepara uma sequência mensal de variações para cada ativo.
         List<List<Double>> variacoesRecentes =
@@ -53,14 +68,43 @@ public class MainService {
                 ativosCalculados,
                 menorPeriodo);
 
-        // Executa o cálculo mensal e retorna os resultados finais.
-        return simulacaoService.calcular(
+        // Executa o cálculo mensal da carteira.
+        ResultadoInvestimento resultado = simulacaoService.calcular(
             capitalTotal,
             aporteMensal,
             menorPeriodo,
             ativos,
             variacoesRecentes 
         );
+
+        if (ativoBenchmark == null) {
+            return resultado;
+        }
+
+        List<Map<String, Object>> ativosBenchmark = List.of(
+            Map.<String, Object>of(
+                "ticker", tickerBenchmark,
+                "percentual", 100.0
+            )
+        );
+        List<List<Double>> variacoesBenchmark =
+            variacaoService.prepararVariacoes(
+                ativosBenchmark,
+                List.of(ativoBenchmark),
+                menorPeriodo
+            );
+        ResultadoInvestimento resultadoBenchmark =
+            simulacaoService.calcularBenchmark(
+                capitalTotal,
+                aporteMensal,
+                menorPeriodo,
+                variacoesBenchmark.get(0)
+            );
+
+        resultado.setBenchmark(
+            new ResultadoBenchmark(tickerBenchmark, resultadoBenchmark)
+        );
+        return resultado;
     }
     
 }

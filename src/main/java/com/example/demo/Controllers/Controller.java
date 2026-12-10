@@ -29,7 +29,8 @@ public class Controller {
             request.getCapitalInicial(),
             request.getAporteMensal(),
             request.getTempoEscala(),
-            request.getAtivos()
+            request.getAtivos(),
+            request.getBenchmarkTicker()
         );
 
         return new ResponseEntity<>(resultado, HttpStatus.OK);

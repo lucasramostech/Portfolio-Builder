@@ -20,6 +20,8 @@ class SimulacaoServiceTest {
             List.of(10.0)
         );
 
+
+        // Injeção das respostas e comparação
         assertEquals(120.0, resultado.getCapitalTotal(), 0.0001);
         assertEquals(110.0, resultado.getTotalInvestido(), 0.0001);
         assertEquals(List.of(120.0), resultado.getEvolucaoFeedBack());

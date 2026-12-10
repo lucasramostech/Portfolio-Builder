@@ -2,13 +2,15 @@ package com.example.demo.dto;
 
 import java.util.List;
 
+// Response do resultado da carteira em si
 public class ResultadoInvestimento {
 
-    // Atribuots
+    // Atributos
     private double capitalTotal;
     private double totalInvestido;
     private double multiplicadorCapital;
     private List<Double> evolucaoFeedBack;
+    private ResultadoBenchmark benchmark;
 
     
     // Construtor 
@@ -38,6 +40,10 @@ public class ResultadoInvestimento {
         return evolucaoFeedBack;
     }
 
+    public ResultadoBenchmark getBenchmark() {
+        return benchmark;
+    }
+
     public void setCapitalTotal(double capitalTotal) {
         this.capitalTotal = capitalTotal;
     }
@@ -52,6 +58,10 @@ public class ResultadoInvestimento {
 
     public void setEvolucaoFeedBack(List<Double> evolucaoFeedBack) {
         this.evolucaoFeedBack = evolucaoFeedBack;
+    }
+
+    public void setBenchmark(ResultadoBenchmark benchmark) {
+        this.benchmark = benchmark;
     }
     
 }
