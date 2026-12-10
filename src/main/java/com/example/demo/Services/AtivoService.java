@@ -42,4 +42,10 @@ public class AtivoService {
 
         return ativosCalculados;
     }
+
+    public Ativo buscarPorTicker(String ticker) {
+        return ativoRepository.findByTicker(ticker)
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Ativo não encontrado: " + ticker));
+    }
 }
