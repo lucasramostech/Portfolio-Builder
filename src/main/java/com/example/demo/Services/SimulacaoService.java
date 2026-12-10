@@ -64,4 +64,24 @@ public class SimulacaoService {
             feedbackList
         );
     }
+
+    // Função para calcular o resultado do benchmark escolhido
+    public ResultadoInvestimento calcularBenchmark(
+        double capitalInicial,
+        double aporteMensal,
+        int menorPeriodo,
+        List<Double> variacoesBenchmark
+    ) {
+        List<Map<String, Object>> ativoBenchmark = List.of(
+            Map.<String, Object>of("percentual", 100.0)
+        );
+
+        return calcular(
+            capitalInicial,
+            aporteMensal,
+            menorPeriodo,
+            ativoBenchmark,
+            List.of(variacoesBenchmark)
+        );
+    }
 }
