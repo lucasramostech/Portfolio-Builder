@@ -9,6 +9,7 @@ public class DatasRequest {
     private double aporteMensal;
     private String tempoEscala;
     private List<Map<String, Object>> ativos;
+    private String benchmarkTicker;
 
     // Getter e settters
     public double getCapitalInicial() {
@@ -41,5 +42,13 @@ public class DatasRequest {
 
     public void setAtivos(List<Map<String, Object>> ativos) {
         this.ativos = ativos;
+    }
+
+    public String getBenchmarkTicker() {
+        return benchmarkTicker;
+    }
+
+    public void setBenchmarkTicker(String benchmarkTicker) {
+        this.benchmarkTicker = benchmarkTicker;
     }
 }

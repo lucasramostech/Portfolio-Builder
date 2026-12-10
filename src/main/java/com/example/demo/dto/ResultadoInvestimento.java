@@ -19,7 +19,7 @@ public class ResultadoInvestimento {
         this.evolucaoFeedBack = evolucaoFeedBack;
     }
 
-
+ 
 
     // Getters e Setters
     public double getCapitalTotal() {

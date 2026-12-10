@@ -59,7 +59,7 @@ public class MainService {
             aporteMensal,
             menorPeriodo,
             ativos,
-            variacoesRecentes
+            variacoesRecentes 
         );
     }
     
