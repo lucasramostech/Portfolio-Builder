@@ -19,9 +19,11 @@ Calculadora de investimentos desenvolvida com Spring Boot.
 A aplicação simula carteiras com capital inicial, aportes mensais, ativos americanos,
 percentuais de alocação e evolução do patrimônio ao longo do tempo.
 
-## Versão atual: 2.1
+## Versão atual: 2.2
 
 Esta versão amplia a lista consultada pela Twelve Data para 89 tickers: 70 ações e ETFs, 8 ETFs adicionais, 10 pares de criptomoedas e o par cambial USD/BRL. Entre os novos ETFs estão GLD, IAU, SLV, SHY, IEF, TLT, BND e VNQ. O histórico é solicitado com ajustes para dividendos e desdobramentos (`adjust=all`). A aplicação também oferece períodos de simulação de 1, 2, 3, 5, 7 e 10 anos, além de "Máximo disponível", e o ativo de renda fixa `Fixed-Rate`.
+
+Na versão 2.2, a simulação passa a comparar a carteira com benchmarks selecionáveis no front-end. Os resultados incluem a evolução da carteira e do índice de referência no mesmo período, além de testes JUnit para os cálculos de aportes mensais e benchmark.
 
 ## Funcionalidades
 
@@ -47,35 +49,19 @@ Esta versão amplia a lista consultada pela Twelve Data para 89 tickers: 70 aç�
 - Twelve Data;
 - HTML, CSS, JavaScript e Chart.js.
 
-## Como executar
-
-A aplicação está disponível no Render e utiliza o PostgreSQL do Neon para persistência.
-
-Para executar localmente, use o Maven Wrapper:
-
-```bash
-./mvnw spring-boot:run
-```
-
-No Windows:
-
-```powershell
-./mvnw.cmd spring-boot:run
-```
-
-
-## Docker
-
-O Dockerfile usa Java 17 e a variável `PORT`, com valor padrão `8081`.
-Antes de criar a imagem, atualize no Dockerfile o nome do JAR para corresponder à versão
-declarada no `pom.xml` (`demo-1.0.jar`).
 
 
 ## Estrutura principal
 
 ```text
-demo/
+Portfolio-Builder/
 ├── pom.xml
+├── mvnw
+├── mvnw.cmd
+├── Dockerfile
+├── README.md
+├── LICENSE
+├── .env
 └── src/
     ├── main/
     │   ├── java/com/example/demo/
@@ -87,6 +73,7 @@ demo/
     │   │   │   └── AtivoRepository.java
     │   │   ├── dto/
     │   │   │   ├── DatasRequest.java
+    │   │   │   ├── ResultadoBenchmark.java
     │   │   │   └── ResultadoInvestimento.java
     │   │   ├── Scheduled/UpScheduled.java
     │   │   └── Services/
@@ -101,13 +88,19 @@ demo/
     │       └── static/
     │           ├── index.html
     │           ├── style.css
-    │           ├── Assets/bull-logo.png
+    │           ├── Assets/
+    │           │   ├── bull-img.png
+    │           │   ├── bull-logo.png
+    │           │   └── PixVerse_V6_Image_Text_540P_faça_a_segunda_fot.mp4
     │           └── Javascript/
     │               ├── UI.js
     │               ├── script.js
     │               ├── MainChart.js
     │               └── InfoRsults.js
     └── test/
+        └── java/com/example/demo/Services/
+            ├── MainServiceTest.java
+            └── SimulacaoServiceTest.java
 ```
 
 ## Licença
