@@ -91,7 +91,7 @@ Portfolio-Builder/
     │           ├── Assets/
     │           │   ├── bull-img.png
     │           │   ├── bull-logo.png
-    │           │   └── PixVerse_V6_Image_Text_540P_faça_a_segunda_fot.mp4
+    │           │ 
     │           └── Javascript/
     │               ├── UI.js
     │               ├── script.js
